@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.2.3](https://github.com/ckeller42/sphinx-likec4/compare/v0.2.2...v0.2.3) (2026-12-20)
+
+
+### Bug Fixes
+
+* **deps:** bump likec4 from 1.60.0 to 1.61.0 in /src/sphinx_likec4 ([#34](https://github.com/ckeller42/sphinx-likec4/issues/34)) ([f5cb450](https://github.com/ckeller42/sphinx-likec4/commit/f5cb45024f15efceb3ecb909b62ba7c71e71ae73))
+* **deps:** bump likec4 from 1.61.0 to 1.61.1 in /src/sphinx_likec4 ([#36](https://github.com/ckeller42/sphinx-likec4/issues/36)) ([abef32f](https://github.com/ckeller42/sphinx-likec4/commit/abef32fb7c548a2987cb104221cb7bb3b5ebca2c))
+* **deps:** bump likec4 from 1.61.1 to 1.62.0 in /src/sphinx_likec4 ([#37](https://github.com/ckeller42/sphinx-likec4/issues/37)) ([cdc7130](https://github.com/ckeller42/sphinx-likec4/commit/cdc713077eb1106691e175814b8efbc44060694e))
+
 ## [0.2.2](https://github.com/ckeller42/sphinx-likec4/compare/v0.2.1...v0.2.2) (2026-10-29)
 
 
