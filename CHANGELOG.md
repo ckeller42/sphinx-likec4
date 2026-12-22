@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.4](https://github.com/ckeller42/sphinx-likec4/compare/v0.2.3...v0.2.4) (2026-12-22)
+
+
+### Bug Fixes
+
+* state the correct Node requirement (22.24, not 20) ([#38](https://github.com/ckeller42/sphinx-likec4/issues/38)) ([fb45628](https://github.com/ckeller42/sphinx-likec4/commit/fb45628f452d0f9b1feca9b47d0acb42a9509926))
+
 ## [0.2.3](https://github.com/ckeller42/sphinx-likec4/compare/v0.2.2...v0.2.3) (2026-12-20)
 
 
