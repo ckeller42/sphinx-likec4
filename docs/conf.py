@@ -12,7 +12,7 @@ version = ".".join(__version__.split(".")[:2])
 extensions = ["sphinx_likec4", "myst_parser"]
 myst_heading_anchors = 3        # lets "(#static-images)" resolve to the "### Static images" heading
 html_theme = "furo"
-html_extra_path = ["_extra"]   # llms.txt at the site root
+html_extra_path = ["../llms.txt"]   # the repo's own file, served at the site root
 exclude_patterns = ["_build", "specs", "plans"]
 
 # The docs dogfood LikeC4's official cloud-system example (MIT) — fetched at build time from a
