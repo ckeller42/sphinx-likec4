@@ -16,7 +16,8 @@ jobs:
           - { os: ubuntu-latest, python: "3.13", sphinx: "sphinx>=8,<9" }
           - { os: ubuntu-latest, python: "3.13", sphinx: "" }
           # one smoke cell per other platform: npx resolution, path handling, Chromium install
-          - { os: macos-latest,   python: "3.13", sphinx: "" }
+          # Intel on purpose: GitHub's arm64 pool (macos-latest) left this job without a runner for hours
+          - { os: macos-26-intel, python: "3.13", sphinx: "" }
           - { os: windows-latest, python: "3.13", sphinx: "" }
     defaults:
       run: { shell: bash }              # the same step syntax on every runner (Windows defaults to pwsh)
