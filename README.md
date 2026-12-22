@@ -8,7 +8,7 @@
 Embed interactive [LikeC4](https://likec4.dev) architecture views — including
 `dynamic view` **sequence diagrams** — in Sphinx documentation.
 
-The extension runs the **pinned** LikeC4 CLI for you (node ≥ 20 required at doc-build
+The extension runs the **pinned** LikeC4 CLI for you (node ≥ 22.24 required at doc-build
 time), caches the build on a content hash, validates every embedded view id at build time
 (`-W` friendly), and serves the viewer with hash routing so it works from any subpath.
 

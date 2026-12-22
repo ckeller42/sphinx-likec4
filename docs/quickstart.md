@@ -1,7 +1,7 @@
 # Quickstart
 
 ```bash
-pip install sphinx-likec4        # node >= 20 required at doc-build time
+pip install sphinx-likec4        # node >= 22.24 required at doc-build time
 ```
 
 ```python

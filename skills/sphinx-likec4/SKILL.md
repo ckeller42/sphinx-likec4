@@ -6,7 +6,7 @@ description: Use when embedding LikeC4 architecture views or dynamic-view sequen
 # sphinx-likec4 — embedding LikeC4 views in Sphinx
 
 The extension builds the LikeC4 viewer from your `.c4`/`.likec4` sources during `sphinx-build`
-(pinned CLI via npx, node ≥ 20 required, content-hash cached) and embeds views as iframes.
+(pinned CLI via npx, node ≥ 22.24 required, content-hash cached) and embeds views as iframes.
 Do not guess directive names — the exact surface is below and nothing else exists.
 
 ## Setup
@@ -65,7 +65,7 @@ MyST markdown form:
 ## Troubleshooting
 
 - `unknown view id 'X' (known: …)` → use an id from the list; check `views {}` blocks.
-- `npx not found` → install node ≥ 20, or set `likec4_missing = "warn"` for a degraded build.
+- `npx not found` → install node ≥ 22.24, or set `likec4_missing = "warn"` for a degraded build.
 - `likec4 failed: …` → the CLI's stderr follows; usually a `.c4` syntax error — run
   `npx -y likec4@<version> validate <source_dir>` to see it directly.
 - Stale output after model edits → the cache keys on file content + version + args; if in doubt

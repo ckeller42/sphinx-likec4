@@ -9,7 +9,7 @@
 | `likec4_render` | `{}` | default render mode per output format, keyed by builder format (`"html"`, `"latex"`, …; epub uses `"epub"`), e.g. `{"latex": "jpg", "epub": "png"}`; values `iframe`, `png`, `jpg`, `text` |
 | `likec4_export_images` | `True` | set `False` to never run the image export: HTML renders iframes only, non-HTML builders fall back to plain text, no Chromium needed |
 
-Node ≥ 20 must be on `PATH` at doc-build time. The build is **cached** on a content hash of
+Node ≥ 22.24 must be on `PATH` at doc-build time. The build is **cached** on a content hash of
 the sources + version + args, so incremental Sphinx builds don't re-run the CLI. The viewer is
 copied into the output at `_likec4/` and uses hash routing, so it works from any subpath.
 

@@ -92,7 +92,7 @@ def _require_npx() -> str:
     """Return the ``npx`` path, or raise :class:`LikeC4Missing` when node isn't installed."""
     npx = _npx()
     if npx is None:
-        raise LikeC4Missing("npx not found on PATH — node >= 20 is required to build LikeC4 views")
+        raise LikeC4Missing("npx not found on PATH — install Node.js (the default likec4 pin needs node >= 22.24)")
     return npx
 
 
