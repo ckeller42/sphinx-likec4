@@ -24,6 +24,9 @@ To install the development version, use `pip install "sphinx-likec4 @ git+https:
 
 ## Directives
 
+Replace `cloud-to-amazon` and `cloud` with view ids from your model. For `:mode: sequence`, use
+the id of a dynamic view.
+
 ```rst
 .. likec4-view:: cloud-to-amazon
    :height: 420px
@@ -66,7 +69,8 @@ MyST Markdown form:
 - An **unknown view id fails the build**. The error lists the known ids. Correct the id before
   you build again.
 - A build that gives plain text by default does not check the ids. A build without npx and with
-  `likec4_missing = "warn"` does not check them. Use an HTML build with npx to check the ids.
+  `likec4_missing = "warn"` does not check them. To check the ids, use an HTML build
+  with npx. Do not set `"html": "text"` in `likec4_render` for that build.
 - `:render: jpg` needs `"jpg"` as a value in `likec4_render`. Without it, a build with image export
   fails. A build without image export uses its default render mode.
 - `:render: iframe` has no effect in PDF and epub builds. They use the default image format.
