@@ -1,42 +1,44 @@
 ---
 name: sphinx-likec4
-description: Use when embedding LikeC4 architecture views or dynamic-view sequence diagrams in Sphinx documentation, when configuring the sphinx-likec4 extension, or when its build fails with unknown view id, npx/node missing, or likec4 CLI errors.
+description: Use when embedding LikeC4 architecture views or dynamic-view sequence diagrams in Sphinx documentation, or when configuring the sphinx-likec4 extension. Also use when its build fails with unknown view id, npx/node missing, or likec4 CLI errors.
 ---
 
-# sphinx-likec4 — embedding LikeC4 views in Sphinx
+# sphinx-likec4: embed LikeC4 views in Sphinx
 
-The extension builds the LikeC4 viewer from your `.c4`/`.likec4` sources during `sphinx-build`
-(pinned CLI via npx, node ≥ 22.24 required, content-hash cached) and embeds views as iframes.
-Do not guess directive names — the exact surface is below and nothing else exists.
+The extension builds the LikeC4 viewer from your `.c4`/`.likec4` sources during `sphinx-build`.
+It runs a pinned LikeC4 CLI through npx (node ≥ 22.24 required) and caches the result.
+HTML pages show views as iframes. PDF and epub builds show views as images.
+Do not guess directive names. The two directives below are the only ones.
 
 ## Setup
 
 ```python
 # conf.py
 extensions = ["sphinx_likec4"]
-likec4_source_dir = "model"          # dir of .c4/.likec4 files, relative to conf.py — REQUIRED
-likec4_render = {"latex": "jpg"}     # optional: default render mode per output format (keyed by builder format; epub uses "epub")
+likec4_source_dir = "model"          # REQUIRED: dir of .c4/.likec4 files, relative to conf.py
+likec4_render = {"latex": "jpg"}     # optional: default render mode for each output format
 ```
 
-Install: `pip install sphinx-likec4` (PyPI) or `pip install "sphinx-likec4 @ git+https://github.com/ckeller42/sphinx-likec4"`.
+Install the package from PyPI: `pip install sphinx-likec4`.
+To install the development version, use `pip install "sphinx-likec4 @ git+https://github.com/ckeller42/sphinx-likec4"`.
 
 ## Directives
 
 ```rst
 .. likec4-view:: <view-id>
    :height: 420px            # optional, default 460px
-   :title: Upload flow       # optional iframe title (a11y)
-   :mode: sequence           # optional: diagram (default) | sequence — dynamic views only; also picks the sequence-layout PNG in image mode
-   :render: png              # optional: iframe (HTML default) | png | jpg | text — a preference; non-HTML builders default to png
-   :width: 80%               # image-mode passthroughs: width, height, alt, align, scale
+   :title: Upload flow       # optional iframe title (accessibility)
+   :mode: sequence           # optional: diagram (default) | sequence. Dynamic views only
+   :render: png              # optional: iframe (HTML default) | png (PDF/epub default) | jpg | text
+   :width: 80%               # images only: width, alt, align, scale
 
-.. likec4-model::            # embed the whole viewer gallery
-   :height: 600px
+.. likec4-model::            # embeds the whole viewer
+   :height: 600px            # optional, default 600px
 .. likec4-model::
-   :link-only:               # a styled link instead of an iframe
+   :link-only:               # a link instead of an iframe
 ```
 
-MyST markdown form:
+MyST Markdown form:
 
 ````markdown
 ```{likec4-view} cloud-to-amazon
@@ -44,33 +46,36 @@ MyST markdown form:
 ```
 ````
 
-- `<view-id>` = the view name from your `views { view <id> ... }` / `dynamic view <id>` blocks.
-  Dynamic views share the same id space; `:mode: sequence` opens them in sequence rendering — in
-  the iframe and, via a second `--seq` export pass, in static PNG/JPG output too.
-- An **unknown view id fails the build** (lists the known ids) — fix the id, don't retry blindly.
-- LaTeX/PDF and epub builds render views as static PNG automatically (default `png`); only
-  builders that cannot embed images at all (text, man, linkcheck) fall back to plain text.
+- `<view-id>` is the name in a `view <id>` or `dynamic view <id>` block of your model.
+- `:mode: sequence` shows a dynamic view in sequence layout, in the iframe and in the image.
+- An **unknown view id fails the build**. The error lists the known ids. Correct the id before
+  you build again.
+- `:render: jpg` needs `"jpg"` as a value in `likec4_render`. Without it, the build fails.
+- `:render: iframe` has no effect in PDF and epub builds. They use the default image format.
+- `likec4-model` gives plain text in PDF and epub builds. Use `likec4-view` there.
+- Builders without image support (text, man, linkcheck) give plain text for both directives.
 
 ## Configuration
 
 | conf.py | default | meaning |
 |---|---|---|
-| `likec4_source_dir` | — required | model sources dir |
-| `likec4_version` | pinned in the package's `package.json` | exact CLI version; never unpin |
-| `likec4_missing` | `error` | node/npx absent: `error` fails build, `warn` renders placeholders |
-| `likec4_build_args` | `[]` | extra `likec4 build` args |
-| `likec4_render` | `{}` | default render mode per output format, keyed by builder format (`"html"`, `"latex"`, `"epub"`…), values `iframe`\|`png`\|`jpg`\|`text` |
-| `likec4_export_images` | `True` | `False` skips the image export entirely |
+| `likec4_source_dir` | none, required | directory of the model sources |
+| `likec4_version` | pinned in the package's `package.json` | exact CLI version. Never use a version range |
+| `likec4_missing` | `error` | build without npx: `error` fails the build, `warn` shows placeholders |
+| `likec4_build_args` | `[]` | extra arguments for `likec4 build` |
+| `likec4_render` | `{}` | default render mode for each output format. Keys: `"html"`, `"latex"`, `"epub"`. Values: `iframe`, `png`, `jpg`, `text` |
+| `likec4_export_images` | `True` | `False` turns off the image export. PDF and epub builds then give plain text |
 
 ## Troubleshooting
 
-- `unknown view id 'X' (known: …)` → use an id from the list; check `views {}` blocks.
-- `npx not found` → install node ≥ 22.24, or set `likec4_missing = "warn"` for a degraded build.
-- `likec4 failed: …` → the CLI's stderr follows; usually a `.c4` syntax error — run
-  `npx -y likec4@<version> validate <source_dir>` to see it directly.
-- Stale output after model edits → the cache keys on file content + version + args; if in doubt
-  delete the `likec4/` dir under the Sphinx doctrees and rebuild.
-- The viewer lands at `<output>/_likec4/` with hash routes (`_likec4/#/view/<id>/`) — safe under
-  any subpath; don't hand-write viewer URLs, use the directives.
+- `unknown view id 'X' (known: …)`: use an id from the list. Check the `views {}` blocks.
+- `npx not found`: install node ≥ 22.24. For a build with placeholders, set `likec4_missing = "warn"`.
+- `likec4 failed: …`: read the CLI output below the message. The usual cause is a `.c4` syntax
+  error. To check the model, run `npx -y likec4@<version> validate <source_dir>`.
+- `':render: jpg' needs "jpg" in likec4_render`: add `"jpg"` to `likec4_render`, or use `:render: png`.
+- Old output after a model change: delete the `likec4/` directory in the Sphinx doctree directory.
+  Then build again.
+- Links to the viewer: do not write viewer URLs by hand. Use the directives. The viewer is at
+  `<output>/_likec4/` and uses hash routes (`_likec4/#/view/<id>/`).
 
 Full docs: https://ckeller42.github.io/sphinx-likec4/ (LLM summary: /llms.txt)

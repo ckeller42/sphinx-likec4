@@ -1,29 +1,49 @@
 # sphinx-likec4
 
-> Sphinx extension that embeds interactive LikeC4 architecture views — including dynamic-view
-> sequence diagrams — in Sphinx documentation. It runs the pinned LikeC4 CLI (node >= 22.24) at
-> doc-build time, caches on a content hash, validates every embedded view id (fails `-W` builds
-> on unknown ids), and serves the viewer with hash routing at `_likec4/` so links work from any
-> subpath. MIT licensed.
+> Sphinx extension that embeds interactive LikeC4 architecture views in Sphinx documentation,
+> including dynamic-view sequence diagrams. It runs the pinned LikeC4 CLI (node >= 22.24) when
+> Sphinx builds the documentation. MIT licensed.
 
-Key facts: directives `likec4-view` (options: `height`, `title`, `mode: diagram|sequence`) and
-`likec4-model` (options: `height`, `link-only`); conf.py values `likec4_source_dir` (required),
-`likec4_version` (pinned default), `likec4_missing` (`error`|`warn`), `likec4_build_args`.
-Builders that can embed images (LaTeX/PDF, epub) render views as static PNG by default;
-builders that can't (text, man, linkcheck) render plain text. Install: `pip install sphinx-likec4`.
-`likec4-view` `:render:` iframe|png|jpg|text and `likec4_render` config select static PNG/JPG
-per directive or per output format; non-HTML builders (PDF, epub) default to PNG; `:mode: sequence`
-selects the sequence-layout image (PNG or JPG) of a dynamic view. Export uses Playwright/Chromium via the likec4
-CLI; a browser is installed once if missing.
+Install: `pip install sphinx-likec4`.
+
+Directives:
+
+- `likec4-view` embeds one view. Its argument is the view id. Options: `height` (default `460px`),
+  `title`, `mode` (`diagram` or `sequence`), `render` (`iframe`, `png`, `jpg` or `text`).
+  Options for images only: `width`, `alt`, `align`, `scale`.
+- `likec4-model` embeds the whole viewer. Options: `height` (default `600px`), `link-only`.
+  In PDF and epub builds it gives plain text.
+
+`conf.py` values:
+
+- `likec4_source_dir`: directory of the LikeC4 sources, relative to `conf.py`. Required.
+- `likec4_version`: LikeC4 CLI version. The default is the pinned version.
+- `likec4_missing`: `error` (default) or `warn`. Controls a build without npx.
+- `likec4_build_args`: extra arguments for `likec4 build`.
+- `likec4_render`: default render mode for each output format, for example `{"latex": "jpg"}`.
+- `likec4_export_images`: `True` (default) or `False`. `False` turns off the image export.
+
+Behavior:
+
+- An unknown view id fails the build, with or without `-W`.
+- HTML builds use iframes by default. PDF and epub builds use PNG images by default.
+- Builders without image support (text, man, linkcheck) give plain text.
+- `:render: jpg` needs `"jpg"` as a value in `likec4_render`. Without it, the build fails.
+- `:mode: sequence` shows a dynamic view in sequence layout, in the iframe and in the image.
+- The image export uses Chromium through Playwright. If Chromium is missing, the extension
+  installs it once.
+- The extension caches the LikeC4 build on a content hash.
+- The extension copies the viewer to `_likec4/` in the output. The viewer uses hash routing, so
+  links work from any subpath.
 
 ## Docs
 
-- [Quickstart](https://ckeller42.github.io/sphinx-likec4/): install + minimal conf.py + first embed
-- [Directives](https://ckeller42.github.io/sphinx-likec4/directives.html): likec4-view / likec4-model, all options, MyST forms
-- [Configuration](https://ckeller42.github.io/sphinx-likec4/configuration.html): conf.py values, node requirement, caching
-- [Example](https://ckeller42.github.io/sphinx-likec4/example.html): LikeC4's cloud-system embedded, incl. a sequence view
+- [Quickstart](https://ckeller42.github.io/sphinx-likec4/quickstart.html): install, minimal conf.py, first embed
+- [Directives](https://ckeller42.github.io/sphinx-likec4/directives.html): likec4-view and likec4-model, all options, MyST form
+- [Configuration](https://ckeller42.github.io/sphinx-likec4/configuration.html): conf.py values, node requirement, cache, image export
+- [Example](https://ckeller42.github.io/sphinx-likec4/example.html): LikeC4's cloud-system embedded, with a sequence view
 
 ## Source
 
 - [Repository](https://github.com/ckeller42/sphinx-likec4): source, tests, agent skill (`skills/`)
-- [LikeC4](https://likec4.dev): the architecture-as-code language this renders
+- [LikeC4](https://likec4.dev): the architecture-as-code language that this extension renders
