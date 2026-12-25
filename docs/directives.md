@@ -21,7 +21,7 @@ MyST form:
 
 | option | default | meaning |
 |---|---|---|
-| `height` | `460px` | height of the iframe or the image |
+| `height` | iframe: `460px`, image: none | height of the iframe or the image |
 | `title` | `LikeC4 view <id>` | iframe title, for accessibility |
 | `mode` | `diagram` | `sequence` opens a **dynamic view** in its sequence layout |
 | `render` | `iframe` in HTML, `png` in PDF and epub | see [Static images](#static-images) |
@@ -32,7 +32,11 @@ MyST form:
    :mode: sequence
 ```
 
-An unknown view id **fails the build**, with or without `-W`.
+An unknown view id **fails the build**, with or without `-W`. Two types of build do not check the
+ids:
+
+- a build that gives plain text by default, for example `text`, `man` or `linkcheck`
+- a build without npx when `likec4_missing` is `"warn"`
 
 ### Static images
 
@@ -49,7 +53,8 @@ It is a **preference, not a demand**, so the same source builds for every output
 - PDF and epub builds use images by default. `:render: iframe` has no effect there.
 - Builders without image support (`text`, `man`, `linkcheck`) give plain text. They do not run the
   image export.
-- `:render: jpg` needs `"jpg"` as a value in `likec4_render`. Without it, the build fails.
+- `:render: jpg` needs `"jpg"` as a value in `likec4_render`. Without it, a build with image export
+  fails. A build without image export uses its default render mode.
 - For images, `width`, `height`, `alt`, `align` and `scale` work as in the docutils `image`
   directive. The default for `alt` is the `title`.
 - `:mode: sequence` also works for images. The extension then exports the dynamic view in sequence

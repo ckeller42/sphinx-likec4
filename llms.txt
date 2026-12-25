@@ -8,8 +8,8 @@ Install: `pip install sphinx-likec4`.
 
 Directives:
 
-- `likec4-view` embeds one view. Its argument is the view id. Options: `height` (default `460px`),
-  `title`, `mode` (`diagram` or `sequence`), `render` (`iframe`, `png`, `jpg` or `text`).
+- `likec4-view` embeds one view. Its argument is the view id. Options: `height` (default `460px`
+  for iframes, none for images), `title`, `mode` (`diagram` or `sequence`), `render` (`iframe`, `png`, `jpg` or `text`).
   Options for images only: `width`, `alt`, `align`, `scale`.
 - `likec4-model` embeds the whole viewer. Options: `height` (default `600px`), `link-only`.
   In PDF and epub builds it gives plain text.
@@ -25,10 +25,13 @@ Directives:
 
 Behavior:
 
-- An unknown view id fails the build, with or without `-W`.
+- An unknown view id fails the build, with or without `-W`. A build that gives plain text by
+  default does not check the ids. A build without npx and with `likec4_missing = "warn"` does not
+  check them.
 - HTML builds use iframes by default. PDF and epub builds use PNG images by default.
 - Builders without image support (text, man, linkcheck) give plain text.
-- `:render: jpg` needs `"jpg"` as a value in `likec4_render`. Without it, the build fails.
+- `:render: jpg` needs `"jpg"` as a value in `likec4_render`. Without it, a build with image export
+  fails. A build without image export uses its default render mode.
 - `:mode: sequence` shows a dynamic view in sequence layout, in the iframe and in the image.
 - The image export uses Chromium through Playwright. If Chromium is missing, the extension
   installs it once.

@@ -25,18 +25,33 @@ To install the development version, use `pip install "sphinx-likec4 @ git+https:
 ## Directives
 
 ```rst
-.. likec4-view:: <view-id>
-   :height: 420px            # optional, default 460px
-   :title: Upload flow       # optional iframe title (accessibility)
-   :mode: sequence           # optional: diagram (default) | sequence. Dynamic views only
-   :render: png              # optional: iframe (HTML default) | png (PDF/epub default) | jpg | text
-   :width: 80%               # images only: width, alt, align, scale
+.. likec4-view:: cloud-to-amazon
+   :height: 420px
+   :title: Upload flow
+   :mode: sequence
 
-.. likec4-model::            # embeds the whole viewer
-   :height: 600px            # optional, default 600px
+.. likec4-view:: cloud
+   :render: png
+   :width: 80%
+
 .. likec4-model::
-   :link-only:               # a link instead of an iframe
+   :height: 600px
+
+.. likec4-model::
+   :link-only:
 ```
+
+All options are optional. Do not write a comment after an option value. It becomes part of the value.
+
+| directive | option | meaning |
+|---|---|---|
+| `likec4-view` | `height` | default `460px` for iframes, none for images |
+| `likec4-view` | `title` | iframe title, for accessibility |
+| `likec4-view` | `mode` | `diagram` (default) or `sequence`. For dynamic views only |
+| `likec4-view` | `render` | `iframe` (HTML default), `png` (PDF and epub default), `jpg` or `text` |
+| `likec4-view` | `width`, `alt`, `align`, `scale` | images only |
+| `likec4-model` | `height` | default `600px` |
+| `likec4-model` | `link-only` | flag without a value. Gives a link, not an iframe |
 
 MyST Markdown form:
 
@@ -46,11 +61,14 @@ MyST Markdown form:
 ```
 ````
 
-- `<view-id>` is the name in a `view <id>` or `dynamic view <id>` block of your model.
+- The argument of `likec4-view` is the view id. This is the name in a `view <id>` or `dynamic view <id>` block of your model.
 - `:mode: sequence` shows a dynamic view in sequence layout, in the iframe and in the image.
 - An **unknown view id fails the build**. The error lists the known ids. Correct the id before
   you build again.
-- `:render: jpg` needs `"jpg"` as a value in `likec4_render`. Without it, the build fails.
+- A build that gives plain text by default does not check the ids. A build without npx and with
+  `likec4_missing = "warn"` does not check them. Use an HTML build with npx to check the ids.
+- `:render: jpg` needs `"jpg"` as a value in `likec4_render`. Without it, a build with image export
+  fails. A build without image export uses its default render mode.
 - `:render: iframe` has no effect in PDF and epub builds. They use the default image format.
 - `likec4-model` gives plain text in PDF and epub builds. Use `likec4-view` there.
 - Builders without image support (text, man, linkcheck) give plain text for both directives.

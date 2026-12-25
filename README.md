@@ -10,7 +10,7 @@ including `dynamic view` **sequence diagrams**.
 
 - The extension runs the **pinned** LikeC4 CLI for you. The documentation build needs node ≥ 22.24.
 - It caches the LikeC4 build on a content hash.
-- It checks every embedded view id. An unknown id fails the build.
+- It checks the embedded view ids in HTML builds. An unknown id fails the build.
 - The viewer uses hash routing, so it works from any subpath.
 
 ## Agent skill
