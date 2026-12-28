@@ -1,8 +1,9 @@
 # Example — cloud-system
 
-LikeC4's official [`cloud-system` example](https://github.com/likec4/likec4/tree/main/examples/cloud-system)
-(MIT), fetched at docs-build time from a pinned upstream commit (see `docs/conf.py`) — nothing
-is copied into this repository.
+This page uses LikeC4's official
+[`cloud-system` example](https://github.com/likec4/likec4/tree/main/examples/cloud-system) (MIT).
+The docs build downloads it from a pinned upstream commit (see `docs/conf.py`). This repository
+contains no copy of it.
 
 ## Structural view
 
@@ -17,8 +18,8 @@ is copied into this repository.
 :mode: sequence
 ```
 
-The same dynamic view as a static **sequence** PNG (`:mode: sequence` + `:render: png`) — this is
-what a PDF build gets for it:
+The next image is the same dynamic view as a static **sequence** PNG (`:mode: sequence` and
+`:render: png`). A PDF build uses this image:
 
 ```{likec4-view} cloud-to-amazon
 :render: png
@@ -29,8 +30,8 @@ what a PDF build gets for it:
 
 ## Static image
 
-The same structural view rendered as a **PNG** — this is what every non-HTML builder
-(LaTeX/PDF, epub) gets by default, and what `:render: png` gives you on an HTML page:
+The next image is the same structural view as a **PNG**. PDF and epub builds use this image by
+default. On an HTML page, set `:render: png`:
 
 ```{likec4-view} cloud
 :render: png

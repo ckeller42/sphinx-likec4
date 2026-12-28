@@ -19,5 +19,5 @@ That renders this (LikeC4's official *cloud-system* example):
 ```{likec4-view} index
 ```
 
-In a PDF or epub build the same directive embeds a static PNG instead; `:render: png` does that on
-an HTML page too — see [Directives](directives.md#static-images).
+In a PDF or epub build, the same directive embeds a static PNG. To get a PNG on an HTML page, set
+`:render: png`. See [Directives](directives.md#static-images).

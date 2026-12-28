@@ -3,7 +3,7 @@
 ## likec4-view
 
 Embeds one view as an interactive iframe. **Dynamic views (sequences) share the same id
-space** and embed identically.
+space**, so you embed them in the same way.
 
 ```rst
 .. likec4-view:: cloud-to-amazon
@@ -19,22 +19,29 @@ MyST form:
 ```
 ````
 
-Options: `height` (default `460px`), `title` (iframe title, for accessibility), `render`
-(see [Static images](#static-images)), and `mode` — `diagram` (viewer default) or `sequence`,
-which opens a **dynamic view directly in its sequence rendering** (appends the viewer's
-`?dynamic=` parameter):
+| option | default | meaning |
+|---|---|---|
+| `height` | iframe: `460px`, image: none | height of the iframe or the image |
+| `title` | `LikeC4 view <id>` | iframe title, for accessibility |
+| `mode` | `diagram` | `sequence` opens a **dynamic view** in its sequence layout |
+| `render` | `iframe` in HTML, `png` in PDF and epub | see [Static images](#static-images) |
+| `width`, `alt`, `align`, `scale` | none | images only, see [Static images](#static-images) |
 
 ```rst
 .. likec4-view:: cloud-to-amazon
    :mode: sequence
 ```
 
-An unknown view id **fails the build** (works with `-W`).
+An unknown view id **fails the build**, with or without `-W`. Two types of build do not check the
+ids:
+
+- a build that gives plain text by default, for example `text`, `man` or `linkcheck`
+- a build without npx when `likec4_missing` is `"warn"`
 
 ### Static images
 
-`render` picks how the view is embedded: `iframe` (HTML default), `png`, `jpg`, or `text`.
-It is a **preference, not a demand** — the same source builds for every output format:
+`render` sets how the directive embeds the view: `iframe`, `png`, `jpg`, or `text`.
+It is a **preference, not a demand**, so the same source builds for every output format:
 
 ```rst
 .. likec4-view:: cloud
@@ -43,20 +50,19 @@ It is a **preference, not a demand** — the same source builds for every output
    :alt: Cloud, structural view
 ```
 
-- On non-HTML builders (`latex`/PDF, `epub`, …) views are images by default; `:render: iframe`
-  there falls back to the builder's default.
-- On builders that can't embed images at all (`text`, `man`, `linkcheck`) everything is plain text
-  and no image export runs.
-- `:render: jpg` needs `"jpg"` somewhere in `likec4_render` (only PNG is exported unless asked).
-- In image mode `width`, `height`, `alt`, `align`, `scale` pass through to the image with the
-  standard docutils validators; `alt` defaults to `title`.
-- `:mode: sequence` works in image mode too: dynamic views are exported a second time in
-  sequence layout (`--seq`), and the directive picks that rendering. On non-dynamic views the
-  option is ignored, as in the viewer.
+- PDF and epub builds use images by default. `:render: iframe` has no effect there.
+- Builders without image support (`text`, `man`, `linkcheck`) give plain text. They do not run the
+  image export.
+- `:render: jpg` needs `"jpg"` as a value in `likec4_render`. Without it, a build with image export
+  fails. A build without image export uses its default render mode.
+- For images, `width`, `height`, `alt`, `align` and `scale` work as in the docutils `image`
+  directive. The default for `alt` is the `title`.
+- `:mode: sequence` also works for images. The extension then exports the dynamic view in sequence
+  layout (`--seq`). The option has no effect on other views.
 
 ## likec4-model
 
-Embeds the whole viewer gallery, or just links it:
+Embeds the whole viewer, or only a link to it. The default `height` is `600px`.
 
 ```rst
 .. likec4-model::
@@ -65,3 +71,6 @@ Embeds the whole viewer gallery, or just links it:
 .. likec4-model::
    :link-only:
 ```
+
+This directive needs an HTML build. PDF, epub and all other builders give plain text, because the
+viewer has no single-image form. Use `likec4-view` for views that must appear in a PDF.
